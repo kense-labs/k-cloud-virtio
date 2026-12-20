@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `fa384b50e779267d41942cf907713ccf055aee64`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `5135df24e408b24f4db4bd01d79dba6e2a54ad4b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为VirtIO 分离式虚队列（split virtqueue）描述符校验器，强制队列容量为 2 的幂（2..1024）、描述符索引不越界与缓冲区长度非零。
 - [独立判据及枚举](model.k) 生成 30 个观察值，期望为真的有 5 个，为假的有 25 个。
 - 输入边界为队列大小（含非 2 幂与越界）、描述符索引与缓冲区长度共 32 组队列校验。
-- 契约文件 SHA-256 为 `786723a54263de1ef49e5a75bc3c3959115626c3b5a0f317394aa6aecda3b6a7`。
+- 契约文件 SHA-256 为 `b3d15176bdae025aef1f80a36a3f4860ebe7d0f6384a1b072abff59218dc761d`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if !core::is_pow2(qsize) || qsize < 2 || qsize > 1024 {` 改为 `    if qsize < 2 || qsize > 1024 {` 后，第 13 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if !cloud_virtio_core::is_pow2(qsize) || qsize < 2 || qsize > 1024 {` 改为 `    if qsize < 2 || qsize > 1024 {` 后，第 13 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

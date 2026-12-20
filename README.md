@@ -1,6 +1,6 @@
 # k-cloud-virtio
 
-K0994 · 虚拟设备描述 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0994 · 虚拟设备描述 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 VirtIO 分离式虚队列（split virtqueue）描述符校验器，强制队列容量为 2 的幂（2..1024）、描述符索引不越界与缓冲区长度非零。
 
@@ -11,7 +11,7 @@ VirtIO 分离式虚队列（split virtqueue）描述符校验器，强制队列�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cloud_virtio;`：
 
 ```sh
-k add kense-labs/k-cloud-virtio --version "^0.1.0"
+k add kense-labs/k-cloud-virtio --version "^0.1.1"
 k lock
 k audit
 ```
