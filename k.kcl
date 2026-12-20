@@ -1,6 +1,6 @@
 package {
     name = "cloud_virtio"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0994 K 虚拟设备描述 (开发与运维 / 云平台与编排)"

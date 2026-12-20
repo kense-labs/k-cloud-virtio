@@ -1,7 +1,7 @@
 namespace cloud_virtio;
 
 import std;
-import .internal.core;
+import .internal.cloud_virtio_core;
 
 struct QueueDesc {
     ok:       bool = false,
@@ -18,7 +18,7 @@ fn virtio_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn describe_queue(qsize: i64, desc_idx: i64, buf_len: i64) -> QueueDesc {
-    if !core::is_pow2(qsize) || qsize < 2 || qsize > 1024 {
+    if !cloud_virtio_core::is_pow2(qsize) || qsize < 2 || qsize > 1024 {
         return QueueDesc { ok: false, rc: 1, .. };
     }
     if desc_idx < 0 || desc_idx >= qsize || buf_len <= 0 {

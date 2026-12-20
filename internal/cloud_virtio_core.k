@@ -1,4 +1,4 @@
-namespace core;
+namespace cloud_virtio_core;
 
 import std;
 
