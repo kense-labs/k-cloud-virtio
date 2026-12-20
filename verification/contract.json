@@ -1,0 +1,8 @@
+{
+  "scope": "VirtIO 分离式虚队列（split virtqueue）描述符校验器，强制队列容量为 2 的幂（2..1024）、描述符索引不越界与缓冲区长度非零。",
+  "domain": "队列大小（含非 2 幂与越界）、描述符索引与缓冲区长度共 32 组队列校验。",
+  "mutant": [
+    "    if !core::is_pow2(qsize) || qsize < 2 || qsize > 1024 {",
+    "    if qsize < 2 || qsize > 1024 {"
+  ]
+}

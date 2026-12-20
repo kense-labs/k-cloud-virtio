@@ -1,0 +1,7 @@
+namespace core;
+
+import std;
+
+fn is_pow2(n: i64) -> bool {
+    return n > 0 && (n & (n - 1)) == 0;
+}
